@@ -22,3 +22,233 @@
 .hover:hover {
     opacity: 0.7;
 }
+
+/* Burger Click Animation */
+.burger-clickable {
+    transition: transform 0.1s ease;
+}
+
+.burger-clicked {
+    transform: scale(0.9);
+    filter: brightness(1.2);
+}
+
+/* Floating Text Effect */
+.floating-text {
+    position: fixed;
+    font-weight: bold;
+    font-size: 1.5em;
+    pointer-events: none;
+    z-index: 10000;
+    animation: floatUp 1s ease-out forwards;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+}
+
+/* Achievement Notification */
+.achievement-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    max-width: 350px;
+    transform: translateX(400px);
+    transition: transform 0.3s ease-out;
+}
+
+.achievement-notification.show {
+    transform: translateX(0);
+}
+
+.achievement-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.achievement-icon {
+    font-size: 3em;
+}
+
+.achievement-notification h4 {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.achievement-notification h5 {
+    margin: 5px 0;
+    font-size: 1.2em;
+}
+
+.achievement-notification p {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Event Notification */
+.event-notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    max-width: 350px;
+    transform: translateX(400px);
+    transition: transform 0.3s ease-out;
+}
+
+.event-notification.show {
+    transform: translateX(0);
+}
+
+.event-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.event-icon {
+    font-size: 3em;
+}
+
+.event-notification h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.2em;
+}
+
+.event-notification p {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+/* Combo Display */
+.combo-display {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9997;
+    pointer-events: none;
+}
+
+.combo-text {
+    font-size: 4em;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5),
+                 0 0 20px rgba(255, 215, 0, 0.3),
+                 3px 3px 6px rgba(0, 0, 0, 0.8);
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Tab Content Animation */
+.tab-content {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button Hover Effects */
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Visual Enhancement - Glow Effect for Money */
+#money {
+    text-shadow: 0 0 10px rgba(51, 204, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+/* Progress Bar Style */
+.progress-bar-custom {
+    height: 10px;
+    background: linear-gradient(90deg, #00ff00 0%, #ffff00 50%, #ff0000 100%);
+    border-radius: 5px;
+    transition: width 0.5s ease;
+}
+
+/* Prestige Button Glow */
+#prestigeBtn:not(:disabled) {
+    animation: prestigeGlow 2s ease-in-out infinite;
+}
+
+@keyframes prestigeGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+    }
+}
+
+/* Skill Button Styling */
+.btn-warning {
+    font-weight: bold;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .achievement-notification,
+    .event-notification {
+        right: 10px;
+        left: 10px;
+        max-width: calc(100% - 20px);
+    }
+
+    .combo-text {
+        font-size: 2.5em;
+    }
+
+    .floating-text {
+        font-size: 1.2em;
+    }
+}
